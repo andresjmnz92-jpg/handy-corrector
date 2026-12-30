@@ -1,0 +1,22 @@
+name: Prueba en Mac
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reglas
+        run: bash mac/pruebas/reglas.sh
+      - name: Handy real, instalar y quitar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash mac/pruebas/handy.sh
+      - name: Pegar en TextEdit
+        run: bash mac/pruebas/pegar.sh
