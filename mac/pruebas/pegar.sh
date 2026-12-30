@@ -1,7 +1,7 @@
 #!/bin/bash
 # Pega en TextEdit y comprueba el texto y que se conserve lo que estaba copiado.
 set -euo pipefail
-D="$HOME/Library/Application Support/HandyCorrector"
+D="$(mktemp -d)/Prueba ñ"; mkdir -p "$D"; cp mac/HandyCorrector.sh mac/corrector.js palabras.txt "$D/"; chmod +x "$D/HandyCorrector.sh"
 export LANG=en_US.UTF-8
 printf 'lo que tenía copiado' | pbcopy
 : > /tmp/hoja.txt; open -a TextEdit /tmp/hoja.txt; sleep 5; osascript -e 'tell application "TextEdit" to activate'; sleep 2

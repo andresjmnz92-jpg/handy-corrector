@@ -16,12 +16,17 @@ chmod 755 "$DESTINO/HandyCorrector.sh"
 
 ESTADO="$(osascript -l JavaScript "$AQUI/mac/ajustes.js" revisar "$AJUSTES")"
 ABIERTO=no
-if pgrep -xi handy >/dev/null; then ABIERTO=si; pkill -xi handy || true; sleep 2; fi
+PID="$(pgrep -xi handy | head -1 || true)"
+if [ -n "$PID" ]; then
+  ABIERTO=si
+  APP="$(ps -o comm= -p "$PID" | sed 's|/Contents/MacOS/.*||')"
+  pkill -xi handy || true; sleep 2
+fi
 # Al reinstalar no se pisa la copia de cómo estaba Handy antes.
 if [ "$ESTADO" = no ] || [ ! -f "$DESTINO/ajustes-de-handy-antes.json" ]; then cp "$AJUSTES" "$DESTINO/ajustes-de-handy-antes.json"; fi
 BIEN=si
 osascript -l JavaScript "$AQUI/mac/ajustes.js" poner "$AJUSTES" "$DESTINO/HandyCorrector.sh" || BIEN=no
-[ "$ABIERTO" = si ] && open -a Handy
+if [ "$ABIERTO" = si ]; then open "$APP"; fi
 [ "$BIEN" = si ] || exit 1
 echo "Listo. Tu lista de palabras está en: $DESTINO/palabras.txt"
 [ "$ABIERTO" = si ] || echo "Abre Handy para usarlo."

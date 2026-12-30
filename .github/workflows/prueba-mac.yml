@@ -7,7 +7,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-14, macos-15]
+        os: [macos-15, macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     steps:
@@ -19,4 +19,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash mac/pruebas/handy.sh
       - name: Pegar en TextEdit
+        if: always()
         run: bash mac/pruebas/pegar.sh
