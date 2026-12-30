@@ -1,5 +1,6 @@
 // Handy le pasa el texto dictado; corrige con palabras.txt y lo escribe en la ventana activa.
 ObjC.import('Foundation'); ObjC.import('AppKit'); ObjC.import('CoreGraphics');
+ObjC.bindFunction('CGPreflightPostEventAccess', ['bool', []]);
 const UTF8 = $.NSUTF8StringEncoding, SIN_MAYUS = 1; // NSRegularExpressionCaseInsensitive
 
 function leer(ruta) {
