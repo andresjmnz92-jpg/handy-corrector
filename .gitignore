@@ -1,0 +1,5 @@
+*.exe
+settings_store.json
+history.db
+recordings/
+salida.txt
