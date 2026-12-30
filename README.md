@@ -5,7 +5,7 @@
 | Handy oye | Sale escrito |
 |---|---|
 | Quiero que cloud code me ayude con go high level. | Quiero que Claude Code me ayude con GoHighLevel. |
-| Hoy abrí cloud y chat gpd al mismo tiempo. | Hoy abrí Claude y ChatGPT al mismo tiempo. |
+| Le pregunté a chat gpd cómo conectar ene ocho ene. | Le pregunté a ChatGPT cómo conectar n8n. |
 | El dominio está en cloud flare, no en Google Cloud. | El dominio está en Cloudflare, no en Google Cloud. |
 
 El corrector no usa IA ni internet. No guarda lo que dices. **Solo funciona en Windows.**
@@ -40,10 +40,10 @@ notepad %LOCALAPPDATA%\HandyCorrector\palabras.txt
 Escribe una regla por línea y guarda:
 
 ```text
-\bsi corre\b => Sikorre
+si corre => Sikorre
 ```
 
-A la izquierda va lo que Handy oye mal; a la derecha, lo que debe escribir. Funciona desde el siguiente dictado.
+A la izquierda va lo que Handy oye mal; a la derecha, lo que debe escribir. Cambia palabras completas y funciona desde el siguiente dictado.
 
 **Ojo con las frases normales.** Esa regla también cambia «si corre rápido». Si la palabra equivocada es común, pídele a la IA una regla más precisa.
 
@@ -63,6 +63,7 @@ Pruébalas primero: están en **Avanzado**. A mí no me alcanzaron. Con Parakeet
 - **Handy solo muestra esta opción en Linux.** En Windows funciona, pero hay que activarla en el archivo de ajustes, y eso hace el instalador. Una actualización de Handy podría dañarla.
 - Lo probé en Windows 10 con Handy 0.10.3 y Parakeet Ultra. No lo he probado en Windows 11.
 - Arregla palabras de tu lista, no frases mal dichas.
+- Si dictas en una ventana abierta como administrador, puede que no se escriba nada. El texto queda en el historial de Handy.
 - No borres la carpeta `%LOCALAPPDATA%\HandyCorrector` mientras lo uses. Handy dejaría de escribir.
 - Ahí queda la copia de tus ajustes. Si pusiste claves en Handy, también están en esa copia: no la compartas.
 

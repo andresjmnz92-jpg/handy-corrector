@@ -7,12 +7,20 @@ static class P {
   [StructLayout(LayoutKind.Sequential)] struct INPUT { public uint type; public U u; }
   [DllImport("user32.dll", SetLastError=true)] static extern uint SendInput(uint n, INPUT[] i, int size);
   [DllImport("user32.dll")] static extern short GetAsyncKeyState(int k);
+  // Regla simple ("si corre"): palabras completas. Con \ ( [ | ? * es una expresión regular; si está mal escrita, se toma como texto.
+  static string Patron(string p) {
+    string literal = @"(?<!\w)" + Regex.Escape(p).Replace(@"\ ", @"\s+") + @"(?!\w)";
+    if (p.IndexOfAny(new[]{'\\','(','[','|','?','*'}) < 0) return literal;
+    try { new Regex(p); return p; } catch (ArgumentException) { return literal; }
+  }
   static string Fix(string t) {
     try {
       string f = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "palabras.txt");
       foreach (string l in File.ReadAllLines(f, Encoding.UTF8)) {
         int k = l.IndexOf("=>"); if (l.StartsWith("#") || k < 1) continue;
-        try { t = Regex.Replace(t, l.Substring(0, k).Trim(), l.Substring(k + 2).Trim(), RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(200)); } catch { }
+        string mal = l.Substring(0, k).Trim(), bien = Regex.Replace(l.Substring(k + 2), @"\s#\s.*$", "").Trim();
+        if (mal == "" || bien == "") continue;
+        try { t = Regex.Replace(t, Patron(mal), bien.Replace("$", "$$"), RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(200)); } catch { }
       }
     } catch { }
     return t;

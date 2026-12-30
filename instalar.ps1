@@ -6,6 +6,13 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $utf8 = New-Object System.Text.UTF8Encoding($false)
+if (-not $PSBoundParameters.ContainsKey('Ajustes')) {
+  $h = Get-Process handy -ErrorAction SilentlyContinue | Where-Object Path | Select-Object -First 1
+  if ($h) {
+    $portatil = Join-Path (Split-Path $h.Path) 'Data\settings_store.json'
+    if (Test-Path $portatil) { $Ajustes = $portatil }
+  }
+}
 if (-not (Test-Path $Ajustes)) { throw "No encontré los ajustes de Handy. Instala Handy, ábrelo una vez, haz un dictado y vuelve a intentar." }
 
 $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
@@ -31,8 +38,9 @@ try {
     throw 'Esta versión de Handy guarda los ajustes de otra forma. No cambié nada.'
   }
   $copia = Join-Path $Destino 'ajustes-de-handy-antes.json'
-  if (-not (Test-Path $copia)) { Copy-Item $Ajustes $copia }
   $ruta = ConvertTo-Json $exe
+  # Al reinstalar no se pisa la copia de cómo estaba Handy antes.
+  if (-not ($texto.Contains($ruta) -and (Test-Path $copia))) { Copy-Item $Ajustes $copia -Force }
   $texto = [regex]::Replace($texto, '("paste_method"\s*:\s*)"[^"]*"', { param($m) $m.Groups[1].Value + '"external_script"' })
   $texto = [regex]::Replace($texto, '("external_script_path"\s*:\s*)(null|"[^"]*")', { param($m) $m.Groups[1].Value + $ruta })
   $null = $texto | ConvertFrom-Json

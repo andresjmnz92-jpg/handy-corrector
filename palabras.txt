@@ -1,17 +1,18 @@
 # Una regla por línea:   lo que Handy oye mal => lo que debe escribir
-# Se aplican de arriba a abajo. Las líneas que empiezan con # no cuentan.
-# \b marca el borde de la palabra, para no cambiar pedazos de otras.
+# Cambia palabras completas. No importan las mayúsculas.
+# Las líneas que empiezan con # no cuentan.
 # Guarda el archivo y ya: no hay que reiniciar nada.
 
-\bcloud ?flare\b => Cloudflare
-\bcloud code\b => Claude Code
-# Cambia "cloud" por "Claude", pero deja quieto "Google Cloud".
-# Si hablas mucho de la nube, borra esta regla.
-(?<!\bgoogle )\bcloud\b => Claude
-\bchat ?gpd\b => ChatGPT
-\bgo high level\b => GoHighLevel
-\bene ocho ene\b => n8n
+cloud code => Claude Code
+cloud flare => Cloudflare
+chat gpd => ChatGPT
+go high level => GoHighLevel
+ene ocho ene => n8n
 
 # Tu marca. Ejemplo real: Handy oía "si corre" cuando yo decía "Sikorre".
 # Quita el # y pon la tuya:
-# \bsi corre\b => Sikorre
+# si corre => Sikorre
+
+# ¿Le hablas mucho a Claude y nunca de la nube? Quita el # de la línea de abajo.
+# Ojo: también cambia nombres como "Adobe Creative Cloud".
+# cloud => Claude
